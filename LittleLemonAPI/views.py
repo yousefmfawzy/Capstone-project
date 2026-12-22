@@ -5,13 +5,14 @@ from .models import MenuItem
 from .serializers import MenuItemSerializer
 from rest_framework.generics import ListCreateAPIView , RetrieveDestroyAPIView
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 
 
 
 class MenuItemsView(ListCreateAPIView):
     queryset = MenuItem.objects.all()
     serializer_class = MenuItemSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
     
     
     
@@ -19,6 +20,7 @@ class MenuItemsView(ListCreateAPIView):
 class SingleMenuItemView(RetrieveDestroyAPIView):
     queryset = MenuItem.objects.all()
     serializer_class = MenuItemSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
     
     
 
